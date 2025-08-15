@@ -32,6 +32,7 @@
 #include <linux/wait.h>
 
 #include <asm/hw_irq.h> /* for CALL_FUNCTION_VECTOR */
+#include <linux/timer.h>
 
 #include "compat_version.h"
 #include "compat_module.h"
@@ -40,6 +41,16 @@
 
 #if LINUX_VERSION_CODE < KERNEL_VERSION(3, 10, 0)
 #error Linux kernels before 3.10 are not supported
+#endif
+
+/*
+ * Timer API compatibility: newer kernels prefer timer_shutdown_sync()
+ * and may drop del_timer_sync(). Provide a wrapper macro.
+ */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 9, 0)
+#define vmmon_del_timer_sync(t) timer_shutdown_sync((t))
+#else
+#define vmmon_del_timer_sync(t) del_timer_sync((t))
 #endif
 
 #include <asm/io.h>
@@ -346,7 +357,7 @@ LinuxDriverExit(void)
 
    Log("Module %s: unloaded\n", vmmon_miscdev.name);
 
-   del_timer_sync(&tscTimer);
+   vmmon_del_timer_sync(&tscTimer);
 
    Vmx86_CleanupHVIOBitmap();
    Task_Terminate();

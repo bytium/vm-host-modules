@@ -47,7 +47,7 @@
 #define LOG(level, args)
 #endif
 
-#define MAX(_a, _b)   (((_a) > (_b)) ? (_a) : (_b))
+// #define MAX(_a, _b)   (((_a) > (_b)) ? (_a) : (_b))  // Commented out due to macro redefinition conflict
 
 /*
  * Ethernet

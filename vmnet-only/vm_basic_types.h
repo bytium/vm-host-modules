@@ -24,6 +24,7 @@
 
 #ifndef _VM_BASIC_TYPES_H_
 #define _VM_BASIC_TYPES_H_
+#undef MAX
 
 #define INCLUDE_ALLOW_USERLEVEL
 

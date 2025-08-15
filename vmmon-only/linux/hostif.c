@@ -54,6 +54,7 @@
 #include <linux/hrtimer.h>
 #include <linux/signal.h>
 #include <linux/taskstats_kern.h> // For linux/sched/signal.h without version check
+#include <linux/timer.h>
 
 #include "x86apic.h"
 #include "modulecall.h"
@@ -79,6 +80,16 @@
 
 #if !defined(CONFIG_HIGH_RES_TIMERS)
 #error CONFIG_HIGH_RES_TIMERS required for acceptable performance
+#endif
+
+/*
+ * Timer API compatibility: kernels >= 6.9 provide timer_shutdown_sync()
+ * and may deprecate/dismiss del_timer_sync(). Provide a wrapper macro.
+ */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 9, 0)
+#define vmmon_del_timer_sync(t) timer_shutdown_sync((t))
+#else
+#define vmmon_del_timer_sync(t) del_timer_sync((t))
 #endif
 
 /* task's state is read-once rather than volatile from 5.14-rc2. */
@@ -1995,7 +2006,7 @@ HostIF_InitUptime(void)
 void
 HostIF_CleanupUptime(void)
 {
-   del_timer_sync(&uptimeState.timer);
+   vmmon_del_timer_sync(&uptimeState.timer);
 }
 
 

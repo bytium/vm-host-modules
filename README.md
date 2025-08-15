@@ -6,22 +6,18 @@ This repository provides a patch for VMware Workstation host modules (`vmmon` an
 
 ## Tested on
 
-- VMware Workstation Pro: Version 17.5.2, 17.6.0, 17.6.1
+- VMware Workstation Pro: Version 17.6.4, 17.6.2, 17.6.1, 17.6.0, 17.5.2
+- Linux Kernels: Up to version 6.15+
+- Distributions: Debian-based systems (Debian, Ubuntu, etc.) and Fedora
 
 The [original code](https://github.com/mkubecek/vmware-host-modules) was modified to provide immediate fixes for VMware Workstation versions 17.5.2 and 17.6, as the existing patches were not functional for our setup.
-
-## Tested on
-
-- VMware Workstation Pro: Version 17.6
-- Linux Kernels: Up to version 6.10.x
-- Distributions: Debian-based systems (Debian, Ubuntu, etc.) and Fedora
 
 ## Installation
 ```bash
 
 git clone https://github.com/bytium/vm-host-modules.git
 cd vm-host-modules
-git checkout 17.6.2
+git checkout 17.6.4
 
 make
 sudo make install
@@ -46,5 +42,3 @@ For Latest Update Follow Bytium on X: https://x.com/BytiumLLC
 Original Repo: https://github.com/mkubecek/vmware-host-modules/tree/workstation-17.5.1
 
 For detailed instruction(share this link if you want to help others with full instruction): https://bytium.com/vmware-workstation-host-module-patch-for-debian-and-ubuntu/
-
-

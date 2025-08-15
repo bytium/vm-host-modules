@@ -41,6 +41,7 @@
 #include <linux/file.h>
 
 #include "vnetInt.h"
+#include "vm_basic_defs.h"
 
 #define HUB_TYPE_VNET         0x1
 #define HUB_TYPE_PVN          0x2
